@@ -1,0 +1,434 @@
+import React, { useState } from 'react';
+import { CheckCircle, XCircle, Award } from 'lucide-react';
+
+const ReadingExam = () => {
+  const [answers, setAnswers] = useState({});
+  const [showResults, setShowResults] = useState(false);
+  const [currentText, setCurrentText] = useState(0);
+
+  const texts = [
+    {
+      title: "Tekst 1: De Evolutie van Computerprogrammeren en Gaming",
+      content: `In de jaren 1940 waren computers enorme machines die hele kamers vulden. De eerste programmeurs moesten ingewikkelde codes met hand invoeren, vaak met behulp van ponskaarten. Ada Lovelace wordt beschouwd als 's werelds eerste computerprogrammeur. Zij schreef in de 19e eeuw al algoritmes voor een machine die nog niet eens gebouwd was.
+
+De echte doorbraak kwam in de jaren 1970 en 1980, toen personal computers zoals de Apple II en Commodore 64 op de markt kwamen. Deze computers maakten programmeren toegankelijk voor gewone mensen. Tegelijkertijd ontstond de game-industrie. Spelletjes zoals Pong (1972) en Pac-Man (1980) werden wereldwijde hits. Deze games waren simpel vergeleken met moderne spellen, maar ze legden de basis voor een industrie die nu miljarden euro's waard is.
+
+In de jaren 1990 veranderde alles opnieuw door het internet. Programmeurs konden nu samen werken aan projecten over de hele wereld. Games werden complexer en realistischer. De Nintendo 64, PlayStation en later de Xbox brachten 3D-gaming in miljoenen huiskamers. Tegenwoordig zijn games niet alleen entertainment, maar ook kunst. Ze vertellen verhalen, leren ons dingen en verbinden mensen wereldwijd. E-sports, waarbij professionele gamers tegen elkaar strijden, trekken net zoveel publiek als traditionele sporten.`,
+      questions: [
+        {
+          q: "Wat was het grootste verschil tussen computers in de jaren 1940 en de personal computers uit de jaren 1980?",
+          options: [
+            "De computers uit de jaren 1940 waren groter en moeilijker te gebruiken",
+            "De computers uit de jaren 1980 waren alleen voor professionele programmeurs",
+            "De computers uit de jaren 1940 konden games spelen",
+            "De computers uit de jaren 1980 gebruikten geen elektriciteit"
+          ],
+          correct: 0,
+          points: 2
+        },
+        {
+          q: "Waarom wordt Ada Lovelace bijzonder gevonden als programmeur?",
+          options: [
+            "Zij was de enige vrouwelijke programmeur in de 19e eeuw",
+            "Zij schreef algoritmes voor een machine die nog niet bestond",
+            "Zij heeft de eerste computer uitgevonden",
+            "Zij werkte met ponskaarten in de jaren 1940"
+          ],
+          correct: 1,
+          points: 2
+        },
+        {
+          q: "De tekst zegt dat games in de jaren 1970 'de basis legden' voor de huidige game-industrie. Wat betekent dit?",
+          options: [
+            "Deze games waren de beste games ooit gemaakt",
+            "Deze games waren de eerste gebouwen voor game-bedrijven",
+            "Deze simpele games waren het begin van een grote industrie die later zou ontstaan",
+            "Deze games werden alleen in basiskamers gespeeld"
+          ],
+          correct: 2,
+          points: 2
+        },
+        {
+          q: "Hoe veranderde het internet de manier waarop programmeurs werkten?",
+          options: [
+            "Programmeurs konden nu vanuit huis werken",
+            "Programmeurs hoefden geen computers meer te gebruiken",
+            "Programmeurs konden wereldwijd samenwerken aan projecten",
+            "Programmeurs werden beter betaald"
+          ],
+          correct: 2,
+          points: 2
+        },
+        {
+          q: "Welke functie van moderne games wordt NIET genoemd in de tekst?",
+          options: [
+            "Ze vertellen verhalen",
+            "Ze leren ons dingen",
+            "Ze maken ons rijk",
+            "Ze verbinden mensen wereldwijd"
+          ],
+          correct: 2,
+          points: 2
+        },
+        {
+          q: "Waarom vergelijkt de schrijver e-sports met traditionele sporten aan het einde van de tekst?",
+          options: [
+            "Om te laten zien dat e-sports even populair en serieus genomen worden",
+            "Om te bewijzen dat e-sports beter zijn dan traditionele sporten",
+            "Om te zeggen dat niemand meer naar traditionele sporten kijkt",
+            "Om uit te leggen hoe e-sports worden gespeeld"
+          ],
+          correct: 0,
+          points: 2
+        }
+      ]
+    },
+    {
+      title: "Tekst 2: Voetbal Door de Eeuwen Heen",
+      content: `Voetbal zoals wij het kennen ontstond in Engeland in de 19e eeuw, maar balspelen bestonden al veel langer. De oude Maya's speelden een spel waarbij ze een rubberen bal door een ring moesten krijgen, zonder hun handen te gebruiken. In middeleeuws Europa speelden dorpen tegen elkaar in chaotische wedstrijden waarbij soms honderden spelers meededen.
+
+Pas in 1863 werden de officiële voetbalregels opgesteld in Engeland. Dit was nodig omdat elk dorp zijn eigen regels had, wat tot verwarring leidde. De nieuwe regels verboden bijvoorbeeld het vastpakken van de bal met je handen (tenzij je keeper was) en het schoppen van tegenstanders. Hierdoor ontstond het moderne voetbal.
+
+Voetbal verspreidde zich razendsnel over de wereld. Britse zeelieden, handelaars en arbeiders namen het spel mee naar andere landen. In Zuid-Amerika werd voetbal enorm populair. Landen zoals Brazilië en Argentinië ontwikkelden hun eigen speelstijl, vaak technischer en creatiever dan het Engelse voetbal.
+
+Het eerste WK voetbal was in 1930 in Uruguay. Sindsdien is voetbal uitgegroeid tot 's werelds populairste sport. Maar voetbal is meer dan sport alleen. Het heeft invloed op politiek, economie en cultuur. Tijdens oorlogen zijn er wapenstilstanden geweest om wedstrijden te spelen. Voetballers zijn rolmodellen geworden. Clubs als Ajax hebben invloed op de identiteit van hele steden. Volgens sommige sociologen is voetbal een moderne religie geworden, compleet met rituelen, heiligen en een gemeenschap van gelovigen.`,
+      questions: [
+        {
+          q: "Wat is een belangrijk verschil tussen middeleeuwse balspelen en modern voetbal?",
+          options: [
+            "Middeleeuws voetbal had geen bal",
+            "Middeleeuws voetbal had geen vaste regels en veel meer spelers",
+            "Middeleeuws voetbal werd alleen door rijke mensen gespeeld",
+            "Middeleeuws voetbal werd binnen gespeeld"
+          ],
+          correct: 1,
+          points: 2
+        },
+        {
+          q: "Waarom was het volgens de tekst nodig om in 1863 officiële regels op te stellen?",
+          options: [
+            "Omdat voetbal te gevaarlijk was geworden",
+            "Omdat elk dorp zijn eigen regels had, wat voor verwarring zorgde",
+            "Omdat de Engelse koning dit eiste",
+            "Omdat er te veel mensen voetbal wilden spelen"
+          ],
+          correct: 1,
+          points: 2
+        },
+        {
+          q: "Wat wordt bedoeld met 'voetbal verspreidde zich razendsnel'?",
+          options: [
+            "Voetbalwedstrijden werden steeds sneller gespeeld",
+            "Er werden steeds meer voetbalwedstrijden georganiseerd",
+            "Voetbal werd in korte tijd in veel landen gespeeld",
+            "Voetbal werd alleen populair in snelle steden"
+          ],
+          correct: 2,
+          points: 2
+        },
+        {
+          q: "De tekst zegt dat Zuid-Amerikaanse landen 'hun eigen speelstijl ontwikkelden'. Wat zegt dit over voetbal als sport?",
+          options: [
+            "Voetbal is een sport waar creativiteit en verschillende benaderingen mogelijk zijn",
+            "Zuid-Amerika speelt voetbal verkeerd",
+            "Engeland heeft de beste voetbalstijl",
+            "Elk land moet dezelfde voetbalstijl gebruiken"
+          ],
+          correct: 0,
+          points: 2
+        },
+        {
+          q: "Welke invloed van voetbal wordt NIET genoemd in de laatste alinea?",
+          options: [
+            "Invloed op politiek en economie",
+            "Wapenstilstanden tijdens oorlogen",
+            "Verbetering van de gezondheid van mensen",
+            "Invloed op de identiteit van steden"
+          ],
+          correct: 2,
+          points: 2
+        },
+        {
+          q: "De tekst vergelijkt voetbal met een 'moderne religie'. Wat bedoelt de schrijver hiermee?",
+          options: [
+            "Voetbal wordt in kerken gespeeld",
+            "Voetbal heeft net als religie rituelen, idolen en een gemeenschap van toegewijde volgers",
+            "Iedereen moet verplicht voetbal kijken",
+            "Voetbal is belangrijker dan religie"
+          ],
+          correct: 1,
+          points: 2
+        }
+      ]
+    },
+    {
+      title: "Tekst 3: De Geschiedenis van de Culinaire Kunsten",
+      content: `Koken is een van de oudste menselijke vaardigheden. Onze voorouders ontdekten duizenden jaren geleden dat voedsel door verhitting lekkerder en veiliger werd. Maar wanneer werd koken een kunst? Die transformatie begon bij de oude beschavingen. In het oude Rome organiseerden rijke families grandioze banketten met tientallen gangen. Koks experimenteerden met specerijen uit verre landen en creëerden ingewikkelde gerechten.
+
+In de Middeleeuwen ontwikkelde elk land zijn eigen keuken. Italië werd beroemd om pasta, Frankrijk om sauzen en brood, en Nederland om stamppotten en haring. Deze traditionele gerechten ontstonden vaak uit noodzaak: mensen moesten creatief zijn met de ingrediënten die beschikbaar waren in hun klimaat en omgeving.
+
+De echte revolutie kwam in de 17e en 18e eeuw, vooral in Frankrijk. Koken werd gezien als een vak dat studie en precisie vereiste. Er werden kookboeken geschreven met exacte recepten. Chefs kregen aanzien en respect. Restaurants, zoals wij die kennen, ontstonden in deze periode in Parijs. Voor die tijd kon je alleen thuiseten of in simpele herbergen.
+
+In de 20e eeuw bracht technologie enorme veranderingen. Koelkasten, magnetrons en andere apparaten maakten koken makkelijker. Tegelijkertijd ontstond er een tegenbeweging: slow food en biologisch koken. Beroemde chefs zoals Ferran Adrià begonnen te experimenteren met moleculaire gastronomie, waarbij ze scheikunde gebruikten om voedsel te transformeren. Eten werd niet alleen voeding, maar een ervaring voor al je zintuigen.
+
+Vandaag de dag is de culinaire wereld diverser dan ooit. Op sociale media delen miljoenen mensen hun recepten. Kookprogramma's zijn enorm populair. Maar er zijn ook zorgen: voedselverspilling, ongezonde fastfood en de impact van voedselproductie op het milieu zijn grote uitdagingen. De toekomst van koken zal niet alleen over smaak gaan, maar ook over duurzaamheid en gezondheid.`,
+      questions: [
+        {
+          q: "Volgens de tekst, wanneer werd koken een kunst?",
+          options: [
+            "Toen onze voorouders vuur ontdekten",
+            "Bij de oude beschavingen zoals Rome, waar men experimenteerde met gerechten",
+            "In de Middeleeuwen toen elk land zijn eigen keuken ontwikkelde",
+            "In de 20e eeuw met de komst van technologie"
+          ],
+          correct: 1,
+          points: 2
+        },
+        {
+          q: "Waarom ontwikkelde elk land volgens de tekst zijn eigen traditionele keuken?",
+          options: [
+            "Omdat elk land andere kookboeken had",
+            "Omdat mensen creatief moesten zijn met ingrediënten uit hun eigen klimaat en omgeving",
+            "Omdat landen niet met elkaar wilden handelen",
+            "Omdat elk land zijn eigen taal had"
+          ],
+          correct: 1,
+          points: 2
+        },
+        {
+          q: "Wat waren belangrijke veranderingen in de Franse keuken van de 17e en 18e eeuw?",
+          options: [
+            "Franse chefs stopten met koken",
+            "Koken werd gezien als serieus vak, er kwamen kookboeken en restaurants ontstonden",
+            "Frankrijk stopte met het eten van brood",
+            "Alleen rijke mensen mochten nog koken"
+          ],
+          correct: 1,
+          points: 2
+        },
+        {
+          q: "Wat was de 'tegenbeweging' in de 20e eeuw?",
+          options: [
+            "Mensen wilden terug naar sneller en makkelijker koken",
+            "Slow food en biologisch koken als reactie op te veel technologie",
+            "Mensen stopten met het gebruik van koelkasten",
+            "Chefs weigerden nog te koken"
+          ],
+          correct: 1,
+          points: 2
+        },
+        {
+          q: "Wat bedoelt de schrijver met 'eten werd niet alleen voeding, maar een ervaring voor al je zintuigen'?",
+          options: [
+            "Eten werd alleen belangrijk voor je gezondheid",
+            "Eten ging niet alleen om je honger stillen, maar om te genieten met zien, ruiken, proeven en voelen",
+            "Eten werd te duur voor gewone mensen",
+            "Mensen werden verplicht om met al hun zintuigen te eten"
+          ],
+          correct: 1,
+          points: 2
+        },
+        {
+          q: "Waarom presenteert de schrijver in de laatste alinea zowel positieve als negatieve ontwikkelingen?",
+          options: [
+            "Om te laten zien dat de culinaire wereld perfect is",
+            "Om aan te geven dat koken saai is geworden",
+            "Om een compleet beeld te geven en te benadrukken dat de toekomst uitdagingen heeft",
+            "Om mensen bang te maken voor eten"
+          ],
+          correct: 2,
+          points: 2
+        }
+      ]
+    }
+  ];
+
+  const handleAnswer = (textIndex, questionIndex, optionIndex) => {
+    setAnswers({
+      ...answers,
+      [`${textIndex}-${questionIndex}`]: optionIndex
+    });
+  };
+
+  const calculateScore = () => {
+    let score = 0;
+    let maxScore = 0;
+    
+    texts.forEach((text, textIndex) => {
+      text.questions.forEach((question, questionIndex) => {
+        maxScore += question.points;
+        const userAnswer = answers[`${textIndex}-${questionIndex}`];
+        if (userAnswer === question.correct) {
+          score += question.points;
+        }
+      });
+    });
+    
+    return { score, maxScore };
+  };
+
+  const handleSubmit = () => {
+    setShowResults(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleReset = () => {
+    setAnswers({});
+    setShowResults(false);
+    setCurrentText(0);
+  };
+
+  const { score, maxScore } = calculateScore();
+  const percentage = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
+
+  const getLevel = () => {
+    if (percentage >= 85) return { name: "Blue Level (Hoogste niveau!)", color: "text-blue-600", bg: "bg-blue-100" };
+    if (percentage >= 70) return { name: "Groen Level", color: "text-green-600", bg: "bg-green-100" };
+    if (percentage >= 55) return { name: "Oranje Level", color: "text-orange-600", bg: "bg-orange-100" };
+    return { name: "Rood Level", color: "text-red-600", bg: "bg-red-100" };
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto p-6 bg-gray-50 min-h-screen">
+      <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">Begrijpend Lezen Oefening</h1>
+        <p className="text-gray-600 mb-4">Groep 8 - Blue Level Practice</p>
+        
+        {showResults && (
+          <div className={`${getLevel().bg} border-2 border-current rounded-lg p-6 mb-6`}>
+            <div className="flex items-center gap-3 mb-4">
+              <Award className={`w-12 h-12 ${getLevel().color}`} />
+              <div>
+                <h2 className="text-2xl font-bold text-gray-800">Jouw Resultaat</h2>
+                <p className={`text-xl font-semibold ${getLevel().color}`}>{getLevel().name}</p>
+              </div>
+            </div>
+            <p className="text-3xl font-bold text-gray-800 mb-2">{score} / {maxScore} punten ({percentage}%)</p>
+            <p className="text-gray-700">
+              {percentage >= 85 ? "🎉 Geweldig! Je bent klaar voor het Blue Level examen!" :
+               percentage >= 70 ? "💪 Goed bezig! Nog een beetje oefenen en je haalt Blue Level!" :
+               percentage >= 55 ? "📚 Je bent op de goede weg. Blijf oefenen!" :
+               "🌱 Blijf doorgaan! Met meer oefening kom je steeds verder!"}
+            </p>
+            <button 
+              onClick={handleReset}
+              className="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+            >
+              Opnieuw Proberen
+            </button>
+          </div>
+        )}
+
+        <div className="flex gap-2 mb-6">
+          {texts.map((text, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentText(index)}
+              className={`flex-1 py-3 px-4 rounded-lg font-semibold transition-colors ${
+                currentText === index
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+              }`}
+            >
+              Tekst {index + 1}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">{texts[currentText].title}</h2>
+        <div className="prose max-w-none mb-6 text-gray-700 whitespace-pre-line leading-relaxed bg-gray-50 p-6 rounded-lg">
+          {texts[currentText].content}
+        </div>
+
+        <div className="space-y-6">
+          {texts[currentText].questions.map((question, qIndex) => {
+            const answerKey = `${currentText}-${qIndex}`;
+            const userAnswer = answers[answerKey];
+            const isAnswered = userAnswer !== undefined;
+            const isCorrect = userAnswer === question.correct;
+
+            return (
+              <div key={qIndex} className="border-2 border-gray-200 rounded-lg p-5 bg-gray-50">
+                <div className="flex items-start gap-3 mb-4">
+                  <span className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0">
+                    {qIndex + 1}
+                  </span>
+                  <div className="flex-1">
+                    <p className="font-semibold text-gray-800">{question.q}</p>
+                    <p className="text-sm text-gray-600 mt-1">({question.points} punten)</p>
+                  </div>
+                  {showResults && (
+                    isCorrect ? 
+                      <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0" /> :
+                      <XCircle className="w-6 h-6 text-red-600 flex-shrink-0" />
+                  )}
+                </div>
+
+                <div className="space-y-2 ml-11">
+                  {question.options.map((option, oIndex) => {
+                    const isSelected = userAnswer === oIndex;
+                    const isCorrectAnswer = oIndex === question.correct;
+                    
+                    let buttonClass = "w-full text-left p-3 rounded-lg border-2 transition-all ";
+                    
+                    if (showResults) {
+                      if (isCorrectAnswer) {
+                        buttonClass += "border-green-500 bg-green-50 text-green-900";
+                      } else if (isSelected) {
+                        buttonClass += "border-red-500 bg-red-50 text-red-900";
+                      } else {
+                        buttonClass += "border-gray-300 bg-white text-gray-600";
+                      }
+                    } else {
+                      if (isSelected) {
+                        buttonClass += "border-blue-500 bg-blue-50 text-blue-900 font-semibold";
+                      } else {
+                        buttonClass += "border-gray-300 bg-white text-gray-800 hover:border-blue-300 hover:bg-blue-50";
+                      }
+                    }
+
+                    return (
+                      <button
+                        key={oIndex}
+                        onClick={() => !showResults && handleAnswer(currentText, qIndex, oIndex)}
+                        disabled={showResults}
+                        className={buttonClass}
+                      >
+                        <span className="font-semibold mr-2">{String.fromCharCode(65 + oIndex)}.</span>
+                        {option}
+                        {showResults && isCorrectAnswer && (
+                          <span className="ml-2 text-green-600 font-bold">✓ Correct</span>
+                        )}
+                        {showResults && isSelected && !isCorrectAnswer && (
+                          <span className="ml-2 text-red-600 font-bold">✗ Fout</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {!showResults && (
+        <div className="bg-white rounded-lg shadow-lg p-6">
+          <button
+            onClick={handleSubmit}
+            className="w-full bg-green-600 text-white py-4 rounded-lg font-bold text-lg hover:bg-green-700 transition-colors"
+          >
+            Nakijken en Resultaat Bekijken
+          </button>
+          <p className="text-center text-gray-600 mt-3">
+            Beantwoorde vragen: {Object.keys(answers).length} / {texts.reduce((sum, text) => sum + text.questions.length, 0)}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default ReadingExam;
